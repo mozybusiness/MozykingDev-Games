@@ -214,6 +214,17 @@ footer .copy { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
 .shots .nb { display: flex; gap: .5rem; }
 .shots .nb .btn { padding: .3rem .9rem; font-size: 1.2rem; line-height: 1; }
 
+dialog.player { width: min(78rem, calc(100% - 1rem)); height: min(50rem, calc(100dvh - 1rem)); max-height: none; overflow: hidden; }
+dialog.player[open] { display: flex; flex-direction: column; }
+.pbar { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border-bottom: 1px solid var(--line); flex: none; }
+.pbar strong { font-family: var(--display); font-size: 1.05rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbar .btn { padding: .35rem .7rem; font-size: .85rem; flex: none; }
+#pFrame { flex: 1; min-height: 0; width: 100%; border: 0; background: #000; display: block; }
+.phint { flex: none; margin: 0; padding: .4rem .8rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); }
+.phone-only { display: none; color: var(--cyan); }
+@media (max-width: 700px) { .phone-only { display: inline; } #pFull { display: none; } }
+.btn svg { width: .8rem; height: .8rem; flex: none; }
+
 /* ===== Motion + effects ===== */
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 #glow { position: fixed; left: 0; top: 0; width: 28rem; height: 28rem; margin: 0; z-index: -1; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(30, 144, 255, .16), transparent 65%); opacity: 0; transition: opacity .4s; will-change: transform; }
@@ -310,6 +321,7 @@ dialog[open]::backdrop { animation: fade .3s both; }
   <div class="bar wrap">
     <a class="brand" href="#top"><img alt="" width="38" height="38" src="data:image/webp;base64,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"><span>Mozy<b>King</b> Dev</span></a>
     <nav class="nav" aria-label="Main">
+      <a href="#play" data-i18n="nav_play"></a>
       <a href="#games" data-i18n="nav_games"></a>
       <a href="#about" data-i18n="nav_about"></a>
       <a href="#devlog" data-i18n="nav_devlog"></a>
@@ -342,6 +354,11 @@ dialog[open]::backdrop { animation: fade .3s both; }
   </div>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="play">
+    <div class="sec-head"><h2 data-i18n="play_title"></h2><p data-i18n="play_sub"></p></div>
+    <div class="grid" id="playGrid"></div>
+  </section>
 
   <section id="games">
     <div class="sec-head"><h2 data-i18n="games_title"></h2><p data-i18n="games_sub"></p></div>
@@ -392,7 +409,7 @@ dialog[open]::backdrop { animation: fade .3s both; }
   <div>
     <a class="brand" href="#top"><img alt="" width="38" height="38" src="data:image/webp;base64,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"><span>Mozy<b>King</b> Dev</span></a>
     <div class="links">
-      <a href="#games" data-i18n="nav_games"></a><a href="#about" data-i18n="nav_about"></a>
+      <a href="#play" data-i18n="nav_play"></a><a href="#games" data-i18n="nav_games"></a><a href="#about" data-i18n="nav_about"></a>
       <a href="#devlog" data-i18n="nav_devlog"></a><a href="#contact" data-i18n="nav_contact"></a>
     </div>
   </div>
@@ -408,6 +425,16 @@ dialog[open]::backdrop { animation: fade .3s both; }
 </footer>
 
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
+<dialog id="player" class="player" aria-labelledby="pTitle">
+  <div class="pbar">
+    <strong id="pTitle"></strong>
+    <button class="btn" id="pFull" type="button" data-pfs data-i18n="fullscreen"></button>
+    <a class="btn" id="pOpen" href="#" target="_blank" rel="noopener" data-i18n="newtab"></a>
+    <button class="btn primary" type="button" data-pclose aria-label="Close">×</button>
+  </div>
+  <iframe id="pFrame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"></iframe>
+  <p class="phint"><span class="phone-only" data-i18n="play_tip"></span> <span id="pHint"></span></p>
+</dialog>
 
 <script>
 /* ============ EDIT HERE ============
@@ -415,6 +442,7 @@ dialog[open]::backdrop { animation: fade .3s both; }
       cover: optional image URL or file path (e.g. "img/my-game.jpg"). Without it, a generated cover is drawn.
       shots: optional list of screenshot paths shown in the Details popup, e.g. ["img/ball-1.jpg", "img/ball-2.jpg"]
       video: optional link to a gameplay video (shows a "Watch gameplay" button).
+      play: a browser game file (HTML5) uploaded next to index.html, e.g. "my-game.html". Adds a Play now button and lists it in Play in browser.
       source: "astrocade" for a game that lives on Astrocade (changes the badge and button text). Example:
         { id: "my-astro-game", source: "astrocade", art: "snake", tags: [], title: {en: "...", ar: "..."}, desc: {en: "...", ar: "..."}, url: "https://www.astrocade.com/..." }
    2) SOCIALS: add Discord, Instagram, TikTok, Facebook, etc. Only entries with a url are shown.
@@ -443,10 +471,15 @@ const GAMES = [
     version: "v0.11", size: "22 MB", platforms: "Windows, Linux", engine: "Unity", price: true,
     url: "https://mozyking.itch.io/ball-obstacles",
     links: [{ name: "YouTube", url: "https://www.youtube.com/@mozykinggaming" }] },
-  { id: "sip-the-amazon", art: "amazon", tags: [],
+  { id: "sip-the-amazon", art: "amazon", tags: ["browser", "arcade", "3d"],
+    cover: "sip-the-amazon.jpg", play: "sip-the-amazon.html",
     title: { en: "Sip the Amazon", ar: "Sip the Amazon" },
-    desc: { en: "A game from MozyKing Dev. Full details and downloads are on its itch.io page.",
-            ar: "لعبة من MozyKing Dev. التفاصيل الكاملة وروابط التحميل في صفحتها على itch.io." },
+    genre: { en: "3D Arcade · First-person", ar: "أركيد ثلاثي الأبعاد · منظور الشخص الأول" },
+    desc: { en: "A first-person 3D arcade game about draining the river with absurd upgrades. Hold to sip, dodge driftwood logs and chase golden eddies.",
+            ar: "لعبة أركيد ثلاثية الأبعاد من منظور الشخص الأول عن تجفيف النهر بترقيات مضحكة. اضغط مطولًا للارتشاف، وتفادَ جذوع الأخشاب، وطارد الدوامات الذهبية." },
+    platforms: { en: "Web browser", ar: "المتصفح" },
+    controls: { en: "Hold the mouse, Space or touch to sip. Drag or A/D to aim. Keys 1–4 buy upgrades. P pauses.",
+                ar: "اضغط مطولًا بالماوس أو المسافة أو اللمس للارتشاف. اسحب أو A/D للتصويب. الأزرار 1–4 للترقيات. P للإيقاف المؤقت." },
     url: "https://mozyking.itch.io/sip-the-amazon" },
   { id: "snake-powers-vs-enemies", art: "snake", tags: [],
     title: { en: "Snake Powers vs Enemies", ar: "Snake Powers vs Enemies" },
@@ -455,6 +488,9 @@ const GAMES = [
     url: "https://mozyking.itch.io/snake-powers-vs-enemies" }
 ];
 const DEVLOG = [
+  { when: { en: "December 2026", ar: "ديسمبر 2026" },
+    title: { en: "Sip the Amazon is playable here", ar: "Sip the Amazon متاحة للعب هنا" },
+    text: { en: "No download needed. Open the Play section and start sipping in your browser.", ar: "لا حاجة للتحميل. افتح قسم العب وابدأ الارتشاف من المتصفح." } },
   { when: { en: "December 2026", ar: "ديسمبر 2026" },
     title: { en: "This website is online", ar: "الموقع أصبح متاحًا" },
     text: { en: "All four games are listed here, in English and Arabic. Screenshots and more pages are coming.", ar: "الألعاب الأربع كلها هنا بالإنجليزية والعربية. لقطات الشاشة وصفحات أخرى قادمة." } },
@@ -489,6 +525,9 @@ const T = {
     not_connected: "This form isn't connected to an inbox yet. Message me on YouTube or itch.io for now.",
     sent: "Message sent. Thanks!", failed: "Couldn't send. Try again in a moment.",
     news_label: "Get news about new games", news_btn: "Subscribe", news_sent: "Subscribed. Thanks!",
+    nav_play: "Play", play_title: "Play in browser", play_sub: "No download. Press Play and go.", play_now: "Play now",
+    play_soon: "More browser games coming soon", newtab: "Open in new tab", fullscreen: "Fullscreen", f_controls: "Controls",
+    play_tip: "Tip: turn your phone sideways for the best view.", browser: "Browser", arcade: "Arcade",
     bug: "Report a bug", watch: "Watch gameplay", get_astro: "Play on Astrocade", prev: "Previous", next: "Next",
     astro_title: "Also on Astrocade", astro_text: "Follow my profile on Astrocade for new games.", astro_btn: "Open Astrocade profile",
     copy: "© {y} MozyKing Dev. All rights reserved."
@@ -515,6 +554,9 @@ const T = {
     not_connected: "هذا النموذج غير مربوط ببريد بعد. راسلني على يوتيوب أو itch.io حاليًا.",
     sent: "تم إرسال رسالتك. شكرًا!", failed: "تعذر الإرسال. حاول بعد قليل.",
     news_label: "اشترك ليصلك جديد الألعاب", news_btn: "اشترك", news_sent: "تم الاشتراك. شكرًا!",
+    nav_play: "العب", play_title: "العب في المتصفح", play_sub: "بدون تحميل. اضغط العب وابدأ.", play_now: "العب الآن",
+    play_soon: "المزيد من ألعاب المتصفح قريبًا", newtab: "افتح في تبويب جديد", fullscreen: "ملء الشاشة", f_controls: "التحكم",
+    play_tip: "نصيحة: أدر هاتفك أفقيًا لأفضل عرض.", browser: "متصفح", arcade: "أركيد",
     bug: "أبلغ عن خطأ", watch: "شاهد اللعب", get_astro: "العب على Astrocade", prev: "السابق", next: "التالي",
     astro_title: "أنا على Astrocade أيضًا", astro_text: "تابع حسابي على Astrocade لتصلك الألعاب الجديدة.", astro_btn: "افتح حسابي على Astrocade",
     copy: "© {y} MozyKing Dev. جميع الحقوق محفوظة."
@@ -526,7 +568,7 @@ let lang = "en", filter = "all";
 try { const s = localStorage.getItem("mk-lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
 const $ = (s, r = document) => r.querySelector(s);
 const t = k => T[lang][k] ?? T.en[k] ?? k;
-const L = o => (o && (o[lang] ?? o.en)) || "";
+const L = o => typeof o === "string" ? o : ((o && (o[lang] ?? o.en)) || "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* Pixel art (invader + heart) drawn from small bitmaps */
@@ -558,8 +600,9 @@ const artBox = g => `<div class="art">${g.cover ? `<img src="${esc(g.cover)}" al
 /* ---------- renderers ---------- */
 const srcBadge = g => g.source === "astrocade" ? '<span class="badge src">Astrocade</span>' : "";
 function btnsFor(g, withDetails, extra = "") {
-  return `<div class="btns">
-    <a class="btn primary small" href="${esc(g.url)}" target="_blank" rel="noopener">${t(g.source === "astrocade" ? "get_astro" : "get")}</a>
+  const play = g.play ? `<button class="btn primary small" type="button" data-play="${g.id}"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>${t("play_now")}</button>` : "";
+  return `<div class="btns">${play}
+    <a class="btn ${g.play ? "" : "primary "}small" href="${esc(g.url)}" target="_blank" rel="noopener">${t(g.source === "astrocade" ? "get_astro" : "get")}</a>
     ${withDetails ? `<button class="btn small" type="button" data-open="${g.id}">${t("details")}</button>` : ""}${extra}
   </div>`;
 }
@@ -586,6 +629,28 @@ function renderGrid() {
     let out = ""; BITMAPS.invader.forEach((r, y) => [...r].forEach((c, x) => { if (c === "#") out += `<rect x="${x}" y="${y}" width="1" height="1"/>`; })); svg.innerHTML = out;
   });
 }
+const cardHtml = g => `<article class="card">${artBox(g)}<div class="info">
+    <h3>${esc(L(g.title))}</h3>
+    <div class="meta">${g.genre ? `<span class="genre">${esc(L(g.genre))}</span>` : ""}${g.status ? `<span class="badge">${t(g.status)}</span>` : ""}${srcBadge(g)}</div>
+    <p class="desc">${esc(L(g.desc))}</p>${btnsFor(g, true)}</div></article>`;
+function renderPlay() {
+  const box = $("#playGrid");
+  box.innerHTML = GAMES.filter(g => g.play).map(cardHtml).join("")
+    + `<article class="card soon"><svg class="pixel" data-pixel="invader" width="44" height="32" viewBox="0 0 11 8" aria-hidden="true"></svg><p>${t("play_soon")}</p></article>`;
+  box.querySelectorAll("[data-pixel]").forEach(svg => {
+    let out = ""; BITMAPS.invader.forEach((r, y) => [...r].forEach((c, x) => { if (c === "#") out += `<rect x="${x}" y="${y}" width="1" height="1"/>`; })); svg.innerHTML = out;
+  });
+}
+function openPlayer(id) {
+  const g = GAMES.find(x => x.id === id); if (!g || !g.play) return;
+  const d = $("#dlg"); if (d.open) d.close();
+  $("#pTitle").textContent = L(g.title);
+  $("#pOpen").href = g.play;
+  $("#pHint").textContent = g.controls ? L(g.controls) : "";
+  const f = $("#pFrame"); f.title = L(g.title); f.src = g.play;
+  const pl = $("#player"); if (pl.showModal) pl.showModal(); else pl.setAttribute("open", "");
+  f.addEventListener("load", () => { try { f.focus(); } catch (e) {} }, { once: true });
+}
 function renderLog() {
   $("#log").innerHTML = DEVLOG.map(e => `<li><span class="when">${esc(L(e.when))}</span><h3>${esc(L(e.title))}</h3><p>${esc(L(e.text))}</p></li>`).join("");
 }
@@ -596,7 +661,7 @@ function openGame(id) {
   const g = GAMES.find(x => x.id === id); if (!g) return;
   const rows = [
     g.genre && [t("f_genre"), L(g.genre)], g.version && [t("f_version"), g.version], g.size && [t("f_size"), g.size],
-    g.platforms && [t("f_platforms"), g.platforms], g.engine && [t("f_engine"), g.engine], g.price && [t("f_price"), t("price_val")]
+    g.platforms && [t("f_platforms"), L(g.platforms)], g.engine && [t("f_engine"), g.engine], g.price && [t("f_price"), t("price_val")], g.controls && [t("f_controls"), L(g.controls)]
   ].filter(Boolean);
   const extra = (g.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join(" · ");
   const d = $("#dlg");
@@ -620,7 +685,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   $("#enL").className = lang === "en" ? "on" : ""; $("#arL").className = lang === "ar" ? "on" : "";
   $("#copy").textContent = t("copy").replace("{y}", new Date().getFullYear());
-  renderFeatured(); renderFilters(); renderGrid(); renderLog(); renderSocials(); renderMarquee(); reveal();
+  renderFeatured(); renderFilters(); renderGrid(); renderLog(); renderSocials(); renderPlay(); renderMarquee(); reveal();
   ["contactStatus", "newsStatus"].forEach(id => { $("#" + id).textContent = ""; });
 }
 $("#langBtn").addEventListener("click", () => {
@@ -634,10 +699,14 @@ $("#langBtn").addEventListener("click", () => {
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-filter]"); if (f) { filter = f.dataset.filter; renderFilters(); renderGrid(); reveal(); return; }
   const o = e.target.closest("[data-open]"); if (o) { openGame(o.dataset.open); return; }
+  const pl = e.target.closest("[data-play]"); if (pl) { openPlayer(pl.dataset.play); return; }
+  if (e.target.closest("[data-pclose]")) { $("#player").close(); return; }
+  if (e.target.closest("[data-pfs]")) { try { const r = $("#pFrame").requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {} return; }
   if (e.target.closest("[data-close]")) { $("#dlg").close(); return; }
   const sb = e.target.closest("[data-shot]"); if (sb) { moveShots(+sb.dataset.shot); return; }
   if (e.target === $("#dlg")) $("#dlg").close();
 });
+$("#player").addEventListener("close", () => { $("#pFrame").src = "about:blank"; });
 function moveShots(dir) {
   const row = $("#shotRow"); if (!row) return;
   row.scrollBy({ left: dir * row.clientWidth * .86 * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: "smooth" });
